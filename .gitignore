@@ -1,0 +1,136 @@
+# ---------------------------------------------------------------------------
+# WordPress core
+# Core is installed and updated by WordPress itself; nothing here is edited by
+# hand, so versioning it only adds tens of thousands of files to every diff.
+# ---------------------------------------------------------------------------
+/wp-admin/
+/wp-includes/
+/index.php
+/wp-activate.php
+/wp-blog-header.php
+/wp-comments-post.php
+/wp-cron.php
+/wp-links-opml.php
+/wp-load.php
+/wp-login.php
+/wp-mail.php
+/wp-settings.php
+/wp-signup.php
+/wp-trackback.php
+/xmlrpc.php
+/license.txt
+/readme.html
+
+# ---------------------------------------------------------------------------
+# Secrets and per-environment configuration
+# wp-config.php holds the database credentials and the authentication salts.
+# It must never reach a remote repository.
+# ---------------------------------------------------------------------------
+wp-config.php
+wp-config-local.php
+.env
+.env.*
+auth.json
+.htpasswd
+.htpasswds/
+*.pem
+*.key
+
+# ---------------------------------------------------------------------------
+# Content uploaded by editors
+# Media belongs in the media library and in backups, not in git: this folder
+# alone is 1.6 GB here.
+# ---------------------------------------------------------------------------
+/wp-content/uploads/
+/wp-content/blogs.dir/
+/wp-content/uploads.ini
+
+# ---------------------------------------------------------------------------
+# Third-party plugins and themes
+# These are installed from wordpress.org or from a licence (ACF Pro), so they
+# are reinstalled rather than tracked. Only this project's own theme is kept.
+# ---------------------------------------------------------------------------
+/wp-content/plugins/
+/wp-content/themes/*
+!/wp-content/themes/monitor/
+/wp-content/mu-plugins/*
+!/wp-content/mu-plugins/README.md
+
+# ---------------------------------------------------------------------------
+# Caches, generated files and drop-ins
+# ---------------------------------------------------------------------------
+/wp-content/cache/
+/wp-content/et-cache/
+/wp-content/litespeed/
+/wp-content/lscache/
+/wp-content/upgrade/
+/wp-content/upgrade-temp-backup/
+/wp-content/uploads-webpc/
+/wp-content/advanced-cache.php
+/wp-content/object-cache.php
+/wp-content/db.php
+/wp-content/debug.log
+/wp-content/languages/
+
+# ---------------------------------------------------------------------------
+# Database dumps and backups
+# ---------------------------------------------------------------------------
+*.sql
+*.sql.gz
+*.sql.zip
+*.mwb
+/wp-content/ai1wm-backups/
+/wp-content/updraft/
+/wp-content/backup*/
+/wp-content/*backup*/
+*.wpress
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.gz
+*.bz2
+*.7z
+*.rar
+
+# ---------------------------------------------------------------------------
+# Logs and error output
+# ---------------------------------------------------------------------------
+error_log
+*.log
+/logs/
+
+# ---------------------------------------------------------------------------
+# Local by Flywheel artefacts
+# ---------------------------------------------------------------------------
+local-xdebuginfo.php
+/app/
+/conf/
+/logs/
+.local-site-id
+
+# ---------------------------------------------------------------------------
+# Build tooling and editors
+# ---------------------------------------------------------------------------
+node_modules/
+vendor/
+.sass-cache/
+*.map
+.idea/
+.vscode/
+*.sublime-*
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+*.swp
+*.swo
+
+# ---------------------------------------------------------------------------
+# Hosting artefacts that are not part of this project
+# ---------------------------------------------------------------------------
+/wp-content/maintenance/
+/wp-content/maintenance.php
+*.bk
+*.bak
+*.orig

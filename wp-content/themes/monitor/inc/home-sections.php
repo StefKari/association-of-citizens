@@ -30,9 +30,18 @@ function monitor_section_mission() {
 			<div>
 				<p class="eyebrow eyebrow--rule" id="mission-head"><?php monitor_e( 'mission' ); ?></p>
 
-				<?php if ( $title ) : ?>
-					<h2 class="display mission__title"><?php echo esc_html( $title ); ?></h2>
-				<?php endif; ?>
+				<?php
+				if ( $title ) :
+					// This is the opening section of the home page, so its headline is
+					// the page's h1. Elsewhere it stays a section heading.
+					$tag = is_front_page() ? 'h1' : 'h2';
+					printf(
+						'<%1$s class="display mission__title">%2$s</%1$s>',
+						$tag,
+						esc_html( $title )
+					);
+				endif;
+				?>
 
 				<p class="lead mission__text"><?php echo esc_html( $text ); ?></p>
 
@@ -61,8 +70,12 @@ function monitor_section_mission() {
 						'monitor-card',
 						false,
 						array(
-							'alt'   => '',
-							'sizes' => '(max-width: 60rem) calc(100vw - 2rem), 28rem',
+							'alt'           => '',
+							'sizes'         => '(max-width: 60rem) calc(100vw - 2rem), 28rem',
+							// First image on the page: never defer it.
+							'loading'       => 'eager',
+							'fetchpriority' => 'high',
+							'decoding'      => 'async',
 						)
 					);
 					?>
@@ -99,8 +112,11 @@ function monitor_section_areas() {
 						'monitor-card',
 						false,
 						array(
-							'alt'   => '',
-							'sizes' => '(max-width: 60rem) calc(100vw - 2rem), 30rem',
+							'alt'      => '',
+							'sizes'    => '(max-width: 60rem) calc(100vw - 2rem), 30rem',
+							// Second section: below the fold on every common viewport.
+							'loading'  => 'lazy',
+							'decoding' => 'async',
 						)
 					);
 					?>
@@ -148,14 +164,18 @@ function monitor_section_statement() {
 	<section class="statement" aria-labelledby="statement-head">
 		<?php if ( $image ) : ?>
 			<?php
+			// Full size: the band spans the viewport, and a cropped size would
+			// throw away the width this photograph needs.
 			echo wp_get_attachment_image(
 				$image,
-				'monitor-hero',
+				'full',
 				false,
 				array(
 					'class'       => 'statement__bg',
 					'alt'         => '',
 					'aria-hidden' => 'true',
+					'loading'     => 'lazy',
+					'decoding'    => 'async',
 					'sizes'       => '100vw',
 				)
 			);

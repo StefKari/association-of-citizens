@@ -40,9 +40,15 @@ add_action( 'wp_enqueue_scripts', 'monitor_assets' );
  * wait for the stylesheet to be parsed before the fetch starts.
  */
 function monitor_preload_fonts() {
+	// Serbian text draws from both subsets at once: the diacritics live in
+	// latin-ext, everything else in latin. Preloading only one of the pair
+	// leaves the other to be discovered after the stylesheet is parsed, which
+	// delays the first full paint of the text.
 	$fonts = array(
-		'/assets/fonts/fraunces-normal-latin-ext.woff2',
+		'/assets/fonts/inter-tight-normal-latin.woff2',
 		'/assets/fonts/inter-tight-normal-latin-ext.woff2',
+		'/assets/fonts/fraunces-normal-latin.woff2',
+		'/assets/fonts/fraunces-normal-latin-ext.woff2',
 	);
 	foreach ( $fonts as $font ) {
 		printf(

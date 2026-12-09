@@ -77,7 +77,11 @@ $monitor_social  = monitor_option( 'social', array() );
 
 			<div class="site-footer__bottom">
 				<span>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?>. <?php monitor_e( 'rights' ); ?></span>
-				<span><?php echo esc_html( monitor_option( 'org_name', get_bloginfo( 'name' ) ) ); ?></span>
+				<span class="site-footer__credit">
+					Created at
+					<a href="https://www.linkedin.com/in/stefan-karadzic-25409319a/"
+					   rel="noopener noreferrer" target="_blank">Kari</a>
+				</span>
 			</div>
 		</div>
 	</footer>

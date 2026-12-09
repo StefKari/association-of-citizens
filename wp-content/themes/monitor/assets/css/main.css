@@ -284,14 +284,28 @@ a:hover { text-decoration-color: currentColor; }
 }
 .statement__bg {
   position: absolute; inset: 0; width: 100%; height: 100%;
-  object-fit: cover; z-index: -2;
+  object-fit: cover; object-position: 62% 38%;
+  z-index: -2;
 }
+/* The photograph keeps its own colour. Readability comes from one sweep
+   that darkens only the left, where the text sits, and fades to almost
+   nothing over the right half. */
 .statement__veil {
   position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg,
-    hsl(200 28% 11% / .94) 0%, hsl(200 28% 11% / .88) 48%, hsl(200 28% 11% / .6) 100%);
+  background: linear-gradient(100deg,
+    hsl(200 32% 8% / .95)  0%,
+    hsl(200 32% 8% / .92) 34%,
+    hsl(200 32% 8% / .70) 52%,
+    hsl(200 32% 8% / .28) 72%,
+    hsl(200 32% 8% / .10) 100%);
 }
-.statement__grid { padding-block: clamp(3.5rem, 2rem + 5vw, 5.5rem); }
+.statement__grid {
+  padding-block: clamp(4rem, 2.5rem + 6vw, 7rem);
+  min-height: clamp(20rem, 14rem + 18vw, 30rem);
+  display: flex; align-items: center;
+}
+.statement__grid > div { max-width: 34rem; }
+
 .statement .eyebrow { color: hsl(30 62% 64%); }
 .statement .eyebrow--rule::before { background: hsl(30 62% 64%); }
 .statement__quote {
@@ -412,6 +426,15 @@ a:hover { text-decoration-color: currentColor; }
 .site-footer ul { list-style: none; display: grid; gap: .625rem; }
 .site-footer a { font-size: .875rem; text-decoration: none; color: var(--muted-fg); }
 .site-footer a:hover { color: var(--fg); text-decoration: underline; text-underline-offset: .25em; }
+.site-footer__credit {
+  /* A shade smaller than the copyright beside it: a credit, not a statement. */
+  font-size: .6875rem; letter-spacing: .01em;
+}
+.site-footer__credit a {
+  color: var(--muted-fg); text-decoration: none;
+  border-bottom: 1px solid var(--border);
+}
+.site-footer__credit a:hover { color: var(--accent); border-bottom-color: currentColor; }
 .site-footer__bottom {
   border-top: 1px solid var(--border); padding-block: 1.25rem;
   display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; justify-content: space-between;
@@ -435,6 +458,12 @@ a:hover { text-decoration-color: currentColor; }
 }
 
 @media (max-width: 60rem) {
+  .statement__veil {
+    background: linear-gradient(180deg,
+      hsl(200 32% 8% / .88) 0%, hsl(200 32% 8% / .82) 55%, hsl(200 32% 8% / .70) 100%);
+  }
+  .statement__grid > div { max-width: none; }
+
   .grid, .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .split, .contact, .mission__grid, .areas__grid { grid-template-columns: minmax(0, 1fr); }
   .site-footer__top { grid-template-columns: repeat(2, minmax(0, 1fr)); }

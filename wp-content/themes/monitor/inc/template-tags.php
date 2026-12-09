@@ -111,8 +111,10 @@ function monitor_card( $post = null ) {
 					$post,
 					'monitor-card',
 					array(
-						'alt'   => '',
-						'sizes' => '(max-width: 44rem) calc(100vw - 2rem), (max-width: 60rem) 45vw, 23rem',
+						'alt'      => '',
+						'sizes'    => '(max-width: 44rem) calc(100vw - 2rem), (max-width: 60rem) 45vw, 23rem',
+						'loading'  => 'lazy',
+						'decoding' => 'async',
 					)
 				);
 				?>

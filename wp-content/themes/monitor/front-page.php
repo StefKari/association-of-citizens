@@ -86,7 +86,6 @@ $monitor_cards = array_slice( $monitor_rest, 3, 4 );
 					<?php endforeach; ?>
 				</ul>
 
-				<?php monitor_highlight_block(); ?>
 			</aside>
 		<?php endif; ?>
 	</div>
@@ -115,21 +114,9 @@ $monitor_cards = array_slice( $monitor_rest, 3, 4 );
 <?php endif; ?>
 
 <?php
-$monitor_mission = monitor_option( 'mission_text' );
-if ( $monitor_mission ) :
-	$monitor_about_url = monitor_page_url( 'templates/page-o-nama.php' );
-	?>
-	<section class="section mission" aria-labelledby="mission-head">
-		<div class="wrap mission__inner">
-			<h2 class="eyebrow" id="mission-head"><?php monitor_e( 'mission' ); ?></h2>
-			<div>
-				<p class="mission__body"><?php echo esc_html( $monitor_mission ); ?></p>
-				<?php if ( $monitor_about_url ) : ?>
-					<a class="more-link" href="<?php echo esc_url( $monitor_about_url ); ?>"><?php monitor_e( 'more_about_us' ); ?></a>
-				<?php endif; ?>
-			</div>
-		</div>
-	</section>
-<?php endif; ?>
+monitor_section_mission();
+monitor_section_areas();
+monitor_section_statement();
+?>
 
 <?php get_footer(); ?>

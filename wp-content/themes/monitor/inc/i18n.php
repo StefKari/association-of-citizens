@@ -107,6 +107,28 @@ function monitor_page_url( $template ) {
 }
 
 /**
+ * ID of the privacy policy page in the current language.
+ *
+ * WordPress stores one page in wp_page_for_privacy_policy; Polylang holds its
+ * translations. Returns 0 when there is no published page to point at.
+ *
+ * @return int
+ */
+function monitor_privacy_page_id() {
+	$id = (int) get_option( 'wp_page_for_privacy_policy' );
+	if ( ! $id ) {
+		return 0;
+	}
+	if ( function_exists( 'pll_get_post' ) ) {
+		$translated = (int) pll_get_post( $id, monitor_lang() );
+		if ( $translated ) {
+			$id = $translated;
+		}
+	}
+	return 'publish' === get_post_status( $id ) ? $id : 0;
+}
+
+/**
  * URL of the news archive in the current language.
  *
  * @return string

@@ -77,6 +77,16 @@ $monitor_social  = monitor_option( 'social', array() );
 
 			<div class="site-footer__bottom">
 				<span>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?>. <?php monitor_e( 'rights' ); ?></span>
+				<?php
+				$monitor_privacy = monitor_privacy_page_id();
+				if ( $monitor_privacy ) :
+					?>
+					<span class="site-footer__legal">
+						<a href="<?php echo esc_url( get_permalink( $monitor_privacy ) ); ?>">
+							<?php echo esc_html( get_the_title( $monitor_privacy ) ); ?>
+						</a>
+					</span>
+				<?php endif; ?>
 				<span class="site-footer__credit">
 					Created at
 					<a href="https://www.linkedin.com/in/stefan-karadzic-25409319a/"

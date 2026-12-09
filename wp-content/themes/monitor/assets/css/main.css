@@ -347,6 +347,30 @@ a:hover { text-decoration-color: currentColor; }
 }
 .prose h2 { font-family: var(--font-display); font-size: var(--step-h2); line-height: 1.2; font-weight: 400; margin-top: 2em; }
 .prose h3 { font-family: var(--font-display); font-size: var(--step-h3); line-height: 1.25; font-weight: 400; margin-top: 1.75em; }
+.prose table {
+  width: 100%; border-collapse: collapse; margin: 2em 0;
+  font-size: .9375rem;
+}
+.prose th, .prose td {
+  padding: .75rem .875rem; text-align: left; vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+.prose thead th {
+  font-family: var(--font-body); font-size: var(--step-eyebrow); font-weight: 500;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--accent);
+  border-bottom-color: var(--accent-line);
+}
+.prose tbody tr:last-child th, .prose tbody tr:last-child td { border-bottom: 0; }
+.prose code {
+  font-size: .9em; padding: .1em .35em; border-radius: 3px;
+  background: hsl(36 20% 90%); color: var(--fg);
+}
+@media (max-width: 40rem) {
+  .prose table, .prose thead, .prose tbody, .prose tr, .prose th, .prose td { display: block; }
+  .prose thead { display: none; }
+  .prose tbody tr { border-bottom: 1px solid var(--border); padding-block: .5rem; }
+  .prose tbody td { border-bottom: 0; padding-inline: 0; }
+}
 .prose img { border-radius: var(--radius); }
 .prose figure { margin: 2em 0; }
 .prose figcaption { margin-top: .6rem; font-size: .875rem; color: var(--muted-fg); }
@@ -426,6 +450,11 @@ a:hover { text-decoration-color: currentColor; }
 .site-footer ul { list-style: none; display: grid; gap: .625rem; }
 .site-footer a { font-size: .875rem; text-decoration: none; color: var(--muted-fg); }
 .site-footer a:hover { color: var(--fg); text-decoration: underline; text-underline-offset: .25em; }
+.site-footer__legal a {
+  color: var(--muted-fg); text-decoration: none;
+  border-bottom: 1px solid var(--border);
+}
+.site-footer__legal a:hover { color: var(--accent); border-bottom-color: currentColor; }
 .site-footer__credit {
   /* A shade smaller than the copyright beside it: a credit, not a statement. */
   font-size: .6875rem; letter-spacing: .01em;

@@ -470,6 +470,68 @@ a:hover { text-decoration-color: currentColor; }
   font-size: .75rem; color: var(--muted-fg);
 }
 
+/* --- Call for applications ------------------------------------------------ */
+.call-bar {
+  background: var(--primary); color: hsl(0 0% 100%);
+}
+.call-bar__inner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .75rem 1.5rem; padding-block: .75rem;
+}
+.call-bar__text { margin: 0; font-size: .9375rem; line-height: 1.5; }
+.call-bar__flag {
+  display: inline-block; margin-right: .5rem;
+  font-size: var(--step-eyebrow); font-weight: 500; letter-spacing: .14em;
+  text-transform: uppercase; color: hsl(38 60% 80%);
+}
+.call-bar__deadline { opacity: .8; }
+.call-bar__link {
+  flex-shrink: 0; padding: .4rem 1rem; border: 1px solid hsl(0 0% 100% / .45);
+  border-radius: 999px; color: inherit; text-decoration: none;
+  font-size: var(--step-eyebrow); font-weight: 500; letter-spacing: .12em;
+  text-transform: uppercase; transition: background .15s ease, border-color .15s ease;
+}
+.call-bar__link:hover { background: hsl(0 0% 100% / .12); border-color: hsl(0 0% 100% / .8); }
+
+.call-deadline { margin-top: 1.5rem; font-size: .9375rem; color: var(--muted-fg); }
+.call-deadline__label {
+  margin-right: .5rem; font-size: var(--step-eyebrow); font-weight: 500;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
+}
+.call-notice { margin-block: 2.5rem; }
+.call-form { margin-block: 2.5rem 4rem; }
+
+/* Gravity Forms, brought in line with the rest of the type. */
+.call-form .gform_wrapper { font-family: var(--font-body); }
+.call-form .gform_wrapper .gfield_label {
+  font-size: .9375rem; font-weight: 500; color: var(--fg);
+}
+.call-form .gform_wrapper input[type='text'],
+.call-form .gform_wrapper input[type='email'],
+.call-form .gform_wrapper input[type='tel'],
+.call-form .gform_wrapper input[type='date'],
+.call-form .gform_wrapper select,
+.call-form .gform_wrapper textarea {
+  width: 100%; padding: .7rem .85rem; font: inherit; color: var(--fg);
+  background: hsl(0 0% 100%); border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 4px);
+}
+.call-form .gform_wrapper input:focus-visible,
+.call-form .gform_wrapper select:focus-visible,
+.call-form .gform_wrapper textarea:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent);
+}
+.call-form .gform_wrapper .gform_footer input[type='submit'] {
+  padding: .75rem 1.75rem; font: inherit; font-weight: 500;
+  letter-spacing: .08em; text-transform: uppercase; font-size: var(--step-eyebrow);
+  color: hsl(0 0% 100%); background: var(--primary);
+  border: 0; border-radius: 999px; cursor: pointer;
+  transition: background .15s ease;
+}
+.call-form .gform_wrapper .gform_footer input[type='submit']:hover { background: var(--fg); }
+.call-form .gform_wrapper .gfield_required { color: var(--accent); }
+.call-form .gform_wrapper .gfield_description { font-size: .875rem; color: var(--muted-fg); }
+
 /* --- 404 / search --------------------------------------------------------- */
 .empty { padding-block: clamp(3rem, 2rem + 4vw, 6rem); text-align: center; }
 .empty .display { margin-bottom: 1rem; }

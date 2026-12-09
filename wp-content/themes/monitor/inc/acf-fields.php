@@ -503,8 +503,123 @@ function monitor_acf_fields() {
 			),
 		)
 	);
+
+	/* ---- Call for applications ------------------------------------------- */
+	acf_add_local_field_group(
+		array(
+			'key'      => 'group_monitor_call',
+			'title'    => __( 'Stranica: Prijava za trening', 'monitor' ),
+			'location' => array(
+				array(
+					array(
+						'param'    => 'page_template',
+						'operator' => '==',
+						'value'    => 'templates/page-prijava.php',
+					),
+				),
+			),
+			'fields'   => array(
+				array(
+					'key'           => 'field_monitor_call_status',
+					'name'          => 'call_status',
+					'label'         => __( 'Status poziva', 'monitor' ),
+					'type'          => 'select',
+					'choices'       => array(
+						'closed' => __( 'Zatvoren — ništa se ne prikazuje na sajtu', 'monitor' ),
+						'open'   => __( 'Otvoren — obrazac je vidljiv i prijave se primaju', 'monitor' ),
+					),
+					'default_value' => 'closed',
+					'return_format' => 'value',
+					'instructions'  => __( 'Dok je zatvoren, stranica ne stoji u sitemapu, ne indeksira se i nigde se ne pojavljuje najava.', 'monitor' ),
+				),
+				array(
+					'key'          => 'field_monitor_call_form',
+					'name'         => 'form_id',
+					'label'        => __( 'Obrazac za prijavu', 'monitor' ),
+					'type'         => 'select',
+					'choices'      => array(),
+					'allow_null'   => 1,
+					'instructions' => __( 'Obrazac iz Gravity Forms koji se prikazuje kada je poziv otvoren.', 'monitor' ),
+				),
+				array(
+					'key'           => 'field_monitor_call_deadline',
+					'name'          => 'deadline',
+					'label'         => __( 'Rok za prijavu', 'monitor' ),
+					'type'          => 'date_picker',
+					'display_format'=> 'j. F Y.',
+					'return_format' => 'Ymd',
+					'instructions'  => __( 'Kada rok prođe, obrazac se sam zatvara, i bez menjanja statusa.', 'monitor' ),
+				),
+				array(
+					'key'           => 'field_monitor_call_announce',
+					'name'          => 'announce',
+					'label'         => __( 'Najava u vrhu sajta', 'monitor' ),
+					'type'          => 'true_false',
+					'ui'            => 1,
+					'default_value' => 1,
+					'instructions'  => __( 'Prikazuje traku sa pozivom na svim stranicama, dok je poziv otvoren.', 'monitor' ),
+				),
+				array(
+					'key'          => 'field_monitor_call_summary',
+					'name'         => 'summary',
+					'label'        => __( 'Tekst najave', 'monitor' ),
+					'type'         => 'text',
+					'instructions' => __( 'Kratka rečenica za traku u vrhu. Ako je ostavite praznu, koristi se naslov stranice.', 'monitor' ),
+				),
+				array(
+					'key'          => 'field_monitor_call_eyebrow',
+					'name'         => 'eyebrow',
+					'label'        => __( 'Nadnaslov', 'monitor' ),
+					'type'         => 'text',
+				),
+				array(
+					'key'          => 'field_monitor_call_lead',
+					'name'         => 'lead',
+					'label'        => __( 'Kratak uvod ispod naslova', 'monitor' ),
+					'type'         => 'text',
+				),
+				array(
+					'key'          => 'field_monitor_call_closed',
+					'name'         => 'closed_notice',
+					'label'        => __( 'Poruka kada prijave nisu otvorene', 'monitor' ),
+					'type'         => 'textarea',
+					'rows'         => 2,
+					'instructions' => __( 'Ostavite praznu za podrazumevanu poruku.', 'monitor' ),
+				),
+			),
+		)
+	);
 }
 add_action( 'acf/init', 'monitor_acf_fields' );
+
+/**
+ * Fills the form picker with whatever forms Gravity Forms currently holds.
+ *
+ * Done at load time rather than stored, so a form added later shows up without
+ * anyone touching the theme.
+ *
+ * @param array $field The form_id field.
+ * @return array
+ */
+function monitor_acf_form_choices( $field ) {
+	$field['choices'] = array();
+
+	if ( ! class_exists( 'GFAPI' ) ) {
+		return $field;
+	}
+
+	foreach ( GFAPI::get_forms( null ) as $form ) {
+		$field['choices'][ $form['id'] ] = sprintf(
+			/* translators: 1: form title, 2: form ID. */
+			__( '%1$s (#%2$d)', 'monitor' ),
+			$form['title'],
+			$form['id']
+		);
+	}
+
+	return $field;
+}
+add_filter( 'acf/load_field/key=field_monitor_call_form', 'monitor_acf_form_choices' );
 
 /**
  * Keeps ACF's own field-group UI out of the way: the groups are defined in

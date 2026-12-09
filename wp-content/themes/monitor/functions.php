@@ -21,3 +21,4 @@ require_once MONITOR_DIR . '/inc/seo.php';
 require_once MONITOR_DIR . '/inc/rewrites.php';
 require_once MONITOR_DIR . '/inc/redirects.php';
 require_once MONITOR_DIR . '/inc/contact-form.php';
+require_once MONITOR_DIR . '/inc/calls.php';

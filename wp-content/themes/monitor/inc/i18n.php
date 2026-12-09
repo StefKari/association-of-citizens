@@ -51,6 +51,12 @@ function monitor_t( $key ) {
 		'pages'           => array( 'sr' => 'Stranice',              'en' => 'Pages' ),
 		'headquarters'    => array( 'sr' => 'Sedište',               'en' => 'Headquarters' ),
 		'rights'          => array( 'sr' => 'Sva prava zadržana.',   'en' => 'All rights reserved.' ),
+		'call_open'       => array( 'sr' => 'Otvoren poziv',          'en' => 'Open call' ),
+		'call_until'      => array( 'sr' => 'Prijave do %s',          'en' => 'Applications until %s' ),
+		'call_apply'      => array( 'sr' => 'Prijavi se',             'en' => 'Apply' ),
+		'call_closed'     => array( 'sr' => 'Prijave trenutno nisu otvorene.', 'en' => 'Applications are not open at the moment.' ),
+		'call_expired'    => array( 'sr' => 'Rok za prijavu je istekao.',      'en' => 'The deadline for applications has passed.' ),
+		'call_deadline'   => array( 'sr' => 'Rok za prijavu',         'en' => 'Application deadline' ),
 		'skip'            => array( 'sr' => 'Pređi na sadržaj',      'en' => 'Skip to content' ),
 		'menu'            => array( 'sr' => 'Meni',                  'en' => 'Menu' ),
 		'search'          => array( 'sr' => 'Pretraga',              'en' => 'Search' ),
@@ -104,6 +110,44 @@ function monitor_page_url( $template ) {
 		)
 	);
 	return $pages ? get_permalink( $pages[0] ) : '';
+}
+
+/**
+ * A date written out long, in the case Serbian needs.
+ *
+ * date_i18n() gives the nominative month ("30. decembar"), but these dates
+ * are always read after a preposition — "do 30. decembra", "rok je 30.
+ * decembra" — which takes the genitive. English is unaffected.
+ *
+ * @param int $timestamp Date to format.
+ * @return string
+ */
+function monitor_date_long( $timestamp ) {
+	if ( 'sr' !== monitor_lang() ) {
+		return date_i18n( 'j F Y', $timestamp );
+	}
+
+	$months = array(
+		1  => 'januara',
+		2  => 'februara',
+		3  => 'marta',
+		4  => 'aprila',
+		5  => 'maja',
+		6  => 'juna',
+		7  => 'jula',
+		8  => 'avgusta',
+		9  => 'septembra',
+		10 => 'oktobra',
+		11 => 'novembra',
+		12 => 'decembra',
+	);
+
+	return sprintf(
+		'%d. %s %d.',
+		(int) wp_date( 'j', $timestamp ),
+		$months[ (int) wp_date( 'n', $timestamp ) ],
+		(int) wp_date( 'Y', $timestamp )
+	);
 }
 
 /**

@@ -40,4 +40,6 @@ defined( 'ABSPATH' ) || exit;
 		</div>
 	</header>
 
+	<?php monitor_call_announcement(); ?>
+
 	<main class="site-main" id="content">

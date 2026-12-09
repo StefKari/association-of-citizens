@@ -522,14 +522,38 @@ a:hover { text-decoration-color: currentColor; }
 .gf-skin .gform_wrapper textarea:focus-visible {
   outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent);
 }
-.gf-skin .gform_wrapper .gform_footer input[type='submit'] {
+/* Gravity Forms 3.x draws the submit as a <button>; 2.x used an <input>.
+   Both are covered so the button survives either. */
+.gf-skin .gform_wrapper .gform_footer input[type='submit'],
+.gf-skin .gform_wrapper .gform_footer button[type='submit'],
+.gf-skin .gform_wrapper .gform_footer .gform_button {
   padding: .75rem 1.75rem; font: inherit; font-weight: 500;
   letter-spacing: .08em; text-transform: uppercase; font-size: var(--step-eyebrow);
   color: hsl(0 0% 100%); background: var(--primary);
   border: 0; border-radius: 999px; cursor: pointer;
   transition: background .15s ease;
 }
-.gf-skin .gform_wrapper .gform_footer input[type='submit']:hover { background: var(--fg); }
+.gf-skin .gform_wrapper .gform_footer input[type='submit']:hover,
+.gf-skin .gform_wrapper .gform_footer button[type='submit']:hover,
+.gf-skin .gform_wrapper .gform_footer .gform_button:hover { background: var(--fg); }
+.gf-skin .gform_wrapper .gform_footer { margin-top: 1.5rem; }
+/* The consent description ships in a fixed-height scroll box, which for two
+   lines of text reads as a defect. Let it be ordinary small print. */
+/* Both classes on the element itself, because Gravity Forms matches this with
+   three classes of its own and its stylesheet loads after the theme's. */
+.gf-skin .gform_wrapper .gfield_description.gfield_consent_description {
+  max-height: none; overflow: visible; padding: 0; margin-top: .4rem;
+  border: 0; background: none;
+  font-size: .8125rem; line-height: 1.5; color: var(--muted-fg);
+}
+.gf-skin .gform_wrapper .gfield_consent_label,
+.gf-skin .gform_wrapper .ginput_container_consent label { font-weight: 400; }
+.gf-skin .gform_wrapper .ginput_container_consent {
+  display: flex; align-items: flex-start; gap: .55rem;
+}
+.gf-skin .gform_wrapper .ginput_container_consent input[type='checkbox'] {
+  width: auto; margin-top: .25rem; flex: 0 0 auto;
+}
 .gf-skin .gform_wrapper .gfield_required { color: var(--accent); }
 .gf-skin .gform_wrapper .gfield_description { font-size: .875rem; color: var(--muted-fg); }
 .gf-skin .gform_wrapper .validation_error,

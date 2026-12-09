@@ -146,42 +146,6 @@ function monitor_excerpt( $post = null, $words = 26 ) {
 	return wp_trim_words( $text, $words, '…' );
 }
 
-/**
- * Compact list item used in the "Latest" sidebar.
- *
- * @param int|WP_Post|null $post Post.
- */
-function monitor_latest_item( $post = null ) {
-	$post = get_post( $post );
-	if ( ! $post ) {
-		return;
-	}
-	?>
-	<li class="latest__item">
-		<?php if ( has_post_thumbnail( $post ) ) : ?>
-			<?php
-			echo get_the_post_thumbnail(
-				$post,
-				'monitor-thumb',
-				array(
-					'class' => 'latest__thumb',
-					'alt'   => '',
-					'sizes' => '4.5rem',
-				)
-			);
-			?>
-		<?php else : ?>
-			<span class="latest__thumb" aria-hidden="true"></span>
-		<?php endif; ?>
-		<div>
-			<span class="meta latest__date"><?php echo esc_html( monitor_date_label( $post ) ); ?></span>
-			<h3 class="latest__title">
-				<a href="<?php echo esc_url( get_permalink( $post ) ); ?>"><?php echo esc_html( get_the_title( $post ) ); ?></a>
-			</h3>
-		</div>
-	</li>
-	<?php
-}
 
 /**
  * Inline location pin icon.

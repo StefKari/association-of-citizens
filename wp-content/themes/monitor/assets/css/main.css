@@ -231,6 +231,25 @@ a:hover { text-decoration-color: currentColor; }
 .card { display: flex; flex-direction: column; position: relative; }
 /* The title link covers the whole card, so the image needs no link of its own. */
 .card__title a::after { content: ''; position: absolute; inset: 0; }
+/* The shape belongs to the box here, not to the logo inside it: the card's
+   own rule crops images to 3:2, which would cut the wordmark in half. */
+.card__media--empty {
+  display: grid; place-items: center;
+  aspect-ratio: 3 / 2;
+  background: hsl(36 24% 93%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.card__media--empty .card__placeholder {
+  width: 58%; max-width: 190px; height: auto;
+  aspect-ratio: auto; object-fit: contain;
+  border-radius: 0; background: none;
+  opacity: .42; filter: grayscale(1);
+}
+.card__placeholder-text {
+  font-family: var(--font-display); font-size: 1.25rem;
+  color: var(--muted-fg); opacity: .6;
+}
 .card__media { margin: 0 0 1.125rem; }
 .card__media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); background: var(--muted); }
 .card__date { margin-bottom: .625rem; }

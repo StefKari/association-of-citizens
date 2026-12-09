@@ -95,6 +95,37 @@ function monitor_lang_switcher() {
  *
  * @param int|WP_Post|null $post Post.
  */
+/**
+ * Stand-in for a card whose post carries no featured image.
+ *
+ * Keeps the grid even — a card without a picture beside cards with one reads
+ * as a loading failure — and says whose site it is while doing so.
+ */
+function monitor_card_placeholder() {
+	$logo_id = (int) get_theme_mod( 'custom_logo' );
+	?>
+	<figure class="card__media card__media--empty" aria-hidden="true">
+		<?php
+		if ( $logo_id ) {
+			echo wp_get_attachment_image(
+				$logo_id,
+				'medium',
+				false,
+				array(
+					'class'    => 'card__placeholder',
+					'alt'      => '',
+					'loading'  => 'lazy',
+					'decoding' => 'async',
+				)
+			);
+		} else {
+			printf( '<span class="card__placeholder-text">%s</span>', esc_html( get_bloginfo( 'name' ) ) );
+		}
+		?>
+	</figure>
+	<?php
+}
+
 function monitor_card( $post = null ) {
 	$post = get_post( $post );
 	if ( ! $post ) {
@@ -119,6 +150,8 @@ function monitor_card( $post = null ) {
 				);
 				?>
 			</figure>
+		<?php else : ?>
+			<?php monitor_card_placeholder(); ?>
 		<?php endif; ?>
 		<p class="meta card__date"><?php echo esc_html( monitor_date_label( $post ) ); ?></p>
 		<h3 class="card__title">

@@ -501,36 +501,39 @@ a:hover { text-decoration-color: currentColor; }
 .call-notice { margin-block: 2.5rem; }
 .call-form { margin-block: 2.5rem 4rem; }
 
-/* Gravity Forms, brought in line with the rest of the type. */
-.call-form .gform_wrapper { font-family: var(--font-body); }
-.call-form .gform_wrapper .gfield_label {
+/* Gravity Forms, brought in line with the rest of the type. Both the call
+   page and the contact page embed one, so the rules are written once. */
+.gf-skin .gform_wrapper { font-family: var(--font-body); }
+.gf-skin .gform_wrapper .gfield_label {
   font-size: .9375rem; font-weight: 500; color: var(--fg);
 }
-.call-form .gform_wrapper input[type='text'],
-.call-form .gform_wrapper input[type='email'],
-.call-form .gform_wrapper input[type='tel'],
-.call-form .gform_wrapper input[type='date'],
-.call-form .gform_wrapper select,
-.call-form .gform_wrapper textarea {
+.gf-skin .gform_wrapper input[type='text'],
+.gf-skin .gform_wrapper input[type='email'],
+.gf-skin .gform_wrapper input[type='tel'],
+.gf-skin .gform_wrapper input[type='date'],
+.gf-skin .gform_wrapper select,
+.gf-skin .gform_wrapper textarea {
   width: 100%; padding: .7rem .85rem; font: inherit; color: var(--fg);
   background: hsl(0 0% 100%); border: 1px solid var(--border);
   border-radius: var(--radius-sm, 4px);
 }
-.call-form .gform_wrapper input:focus-visible,
-.call-form .gform_wrapper select:focus-visible,
-.call-form .gform_wrapper textarea:focus-visible {
+.gf-skin .gform_wrapper input:focus-visible,
+.gf-skin .gform_wrapper select:focus-visible,
+.gf-skin .gform_wrapper textarea:focus-visible {
   outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent);
 }
-.call-form .gform_wrapper .gform_footer input[type='submit'] {
+.gf-skin .gform_wrapper .gform_footer input[type='submit'] {
   padding: .75rem 1.75rem; font: inherit; font-weight: 500;
   letter-spacing: .08em; text-transform: uppercase; font-size: var(--step-eyebrow);
   color: hsl(0 0% 100%); background: var(--primary);
   border: 0; border-radius: 999px; cursor: pointer;
   transition: background .15s ease;
 }
-.call-form .gform_wrapper .gform_footer input[type='submit']:hover { background: var(--fg); }
-.call-form .gform_wrapper .gfield_required { color: var(--accent); }
-.call-form .gform_wrapper .gfield_description { font-size: .875rem; color: var(--muted-fg); }
+.gf-skin .gform_wrapper .gform_footer input[type='submit']:hover { background: var(--fg); }
+.gf-skin .gform_wrapper .gfield_required { color: var(--accent); }
+.gf-skin .gform_wrapper .gfield_description { font-size: .875rem; color: var(--muted-fg); }
+.gf-skin .gform_wrapper .validation_error,
+.gf-skin .gform_wrapper .gfield_error .gfield_label { color: hsl(0 55% 42%); }
 
 /* --- 404 / search --------------------------------------------------------- */
 .empty { padding-block: clamp(3rem, 2rem + 4vw, 6rem); text-align: center; }

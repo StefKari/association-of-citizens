@@ -49,7 +49,7 @@ while ( have_posts() ) :
 		</div>
 
 		<?php if ( 'open' === $monitor_state && $monitor_form ) : ?>
-			<div class="call-form" id="prijava">
+			<div class="call-form gf-skin" id="prijava">
 				<?php
 				if ( function_exists( 'gravity_form' ) ) {
 					gravity_form( $monitor_form, false, false, false, null, true );

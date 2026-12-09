@@ -309,6 +309,15 @@ function monitor_acf_fields() {
 					'type'  => 'text',
 				),
 				array(
+					'key'          => 'field_monitor_opt_contact_form',
+					'name'         => 'contact_form_id',
+					'label'        => __( 'Kontakt obrazac', 'monitor' ),
+					'type'         => 'select',
+					'choices'      => array(),
+					'allow_null'   => 1,
+					'instructions' => __( 'Obrazac iz Gravity Forms za stranicu Kontakt. Bez izbora prikazuje se ugrađena forma teme.', 'monitor' ),
+				),
+				array(
 					'key'   => 'field_monitor_email',
 					'name'  => 'email',
 					'label' => __( 'E-mail za prijem poruka', 'monitor' ),
@@ -620,6 +629,7 @@ function monitor_acf_form_choices( $field ) {
 	return $field;
 }
 add_filter( 'acf/load_field/key=field_monitor_call_form', 'monitor_acf_form_choices' );
+add_filter( 'acf/load_field/key=field_monitor_opt_contact_form', 'monitor_acf_form_choices' );
 
 /**
  * Keeps ACF's own field-group UI out of the way: the groups are defined in

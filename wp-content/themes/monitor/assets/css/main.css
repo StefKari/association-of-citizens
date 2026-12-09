@@ -241,8 +241,9 @@ a:hover { text-decoration-color: currentColor; }
   border-radius: var(--radius);
 }
 .card__media--empty .card__placeholder {
-  width: 58%; max-width: 190px; height: auto;
+  width: 58%; max-width: 190px; height: auto; max-height: 60%;
   aspect-ratio: auto; object-fit: contain;
+  contain-intrinsic-size: auto;
   border-radius: 0; background: none;
   opacity: .42; filter: grayscale(1);
 }

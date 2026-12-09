@@ -114,7 +114,11 @@ function monitor_card_placeholder() {
 				array(
 					'class'    => 'card__placeholder',
 					'alt'      => '',
-					'loading'  => 'lazy',
+					// Not lazy: WordPress gives lazy images sizes="auto", and its
+					// own rule then reserves 3000x1500 for them, which this
+					// element has no intrinsic ratio to override. It is the same
+					// cached logo on every card anyway.
+					'loading'  => 'eager',
 					'decoding' => 'async',
 				)
 			);

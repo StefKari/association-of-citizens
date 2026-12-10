@@ -452,3 +452,49 @@ function monitor_home_seo_filters() {
 	);
 }
 add_action( 'wp', 'monitor_home_seo_filters' );
+
+/**
+ * URL of the share image set for the current language.
+ *
+ * @return string Empty when none is set.
+ */
+function monitor_default_share_url() {
+	$id = (int) monitor_option( 'default_share_image', 0 );
+	if ( ! $id ) {
+		return '';
+	}
+	$src = wp_get_attachment_image_src( $id, 'full' );
+
+	return $src ? $src[0] : '';
+}
+
+/**
+ * Puts the right share image on the page for Rank Math.
+ *
+ * Rank Math owns the Open Graph tags while it is active, and its own fallback
+ * is one image for the whole site. This site has two languages, and a share
+ * card in the wrong one is worse than a plain one, so the site-wide fallback
+ * is swapped for the language's own wherever it turns up. A page that has a
+ * picture of its own keeps it.
+ *
+ * @param string $image Image URL Rank Math settled on.
+ * @return string
+ */
+function monitor_share_image_fallback( $image ) {
+	$mine = monitor_default_share_url();
+	if ( ! $mine ) {
+		return $image;
+	}
+	if ( ! $image ) {
+		return $mine;
+	}
+
+	$titles    = get_option( 'rank-math-options-titles' );
+	$site_wide = is_array( $titles ) && ! empty( $titles['open_graph_image'] )
+		? (string) $titles['open_graph_image']
+		: '';
+
+	return ( $site_wide && $image === $site_wide ) ? $mine : $image;
+}
+add_filter( 'rank_math/opengraph/facebook/image', 'monitor_share_image_fallback' );
+add_filter( 'rank_math/opengraph/twitter/image', 'monitor_share_image_fallback' );
